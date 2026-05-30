@@ -1,0 +1,34 @@
+# ============================================================
+# RAG Chatbot – Python dependencies
+# Install with:  pip install -r requirements.txt
+# ============================================================
+
+# --- PDF extraction ---
+pdfplumber>=0.10.0          # native text extraction from PDFs
+PyMuPDF>=1.23.0             # page-to-image rendering for OCR fallback
+
+# --- OCR (optional but recommended for scanned PDFs) ---
+pytesseract>=0.3.10         # Python wrapper for Tesseract OCR engine
+Pillow>=10.0.0              # image handling for OCR
+
+# --- Language detection (optional) ---
+langdetect>=1.0.9
+
+# --- Embeddings (free / open-source) ---
+sentence-transformers>=2.7.0    # all-MiniLM-L6-v2 and cross-encoder models
+torch>=2.0.0                    # required by sentence-transformers (CPU build fine)
+
+# --- Vector database (local, no server required) ---
+chromadb>=0.5.0
+
+# --- LLM generation backends ---
+# Option A: HuggingFace Transformers (auto-downloaded Flan-T5)
+transformers>=4.40.0
+accelerate>=0.27.0          # speeds up HF model loading
+
+# Option B: Ollama (install separately from https://ollama.com)
+# No pip package needed; we call the REST API with urllib (stdlib).
+
+# --- Utilities ---
+numpy>=1.24.0
+tqdm>=4.66.0                # progress bars during embedding
